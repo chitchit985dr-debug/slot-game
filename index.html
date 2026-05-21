@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Buffalo King Pro Slots</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+        body { 
+            background: #000;
+            font-family: 'Georgia', serif; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* တောရိုင်းတိရစ္ဆာန် Background Theme */
+        .game-wrapper {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1516426122078-c23e76319801?q=80&w=1000&auto=format&fit=crop') no-repeat center center;
+            background-size: cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 6px;
+        }
+
+        /* (၁) အပေါ်ဆုံးက အနီရောင်/ရွှေရောင် ငွေစာရင်းပြား */
+        .header-status-bar { 
+            display: flex; 
+            justify-content: space-between; 
+            background: linear-gradient(to bottom, #d62525, #610101, #300000); 
+            border: 3px solid #ffcc00;
+            border-radius: 12px;
+            width: 85%;
+            margin: 2px auto 0 auto;
+            padding: 4px 40px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.8);
+        }
+        .status-slot { text-align: center; }
+        .status-title { color: #ffcc00; font-size: 12px; font-weight: bold; letter-spacing: 1.5px; text-shadow: 1px 1px 2px #000; }
+        .status-num { color: #fff; font-size: 22px; font-weight: 900; text-shadow: 2px 2px 4px #000; font-family: monospace; }
+
+        /* (၂) ပင်မ စလော့ကွက် */
+        .middle-game-board {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 72vh;
+        }
+
+        .ways-signboard {
+            background: linear-gradient(135deg, #ffe042, #b58400, #ffe042);
+            border: 2px solid #fff;
+            color: #000;
+            padding: 12px 6px;
+            font-size: 11px;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: 900;
+            width: 50px;
+            margin-right: 12px;
+            box-shadow: 3px 3px 8px rgba(0,0,0,0.6);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .slot-display-grid { 
+            display: flex; 
+            background: rgba(43, 19, 2, 0.85); 
+            padding: 5px; 
+            border: 6px solid #b5651d; 
+            border-image: linear-gradient(to bottom, #d4af37, #85581A, #d4af37) 1;
+            border-radius: 8px; 
+            height: 100%; 
+            width: 82%;
+            justify-content: space-between; 
+            box-shadow: inset 0 0 30px #000, 0 8px 20px rgba(0,0,0,0.7);
+        }
+
+        .reel-column-box { 
+            width: 19.6%; 
+            height: 100%; 
+            overflow: hidden; 
+            position: relative; 
+            background: rgba(20, 10, 5, 0.6);
+            border-right: 2px solid rgba(212, 175, 55, 0.3); 
+        }
+        .reel-column-box:last-child { border-right: none; }
+        
+        .reel-moving-strip { 
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            display: flex; 
+            flex-direction: column; 
+        }
+        
+        /* ရုပ်ပုံ Box - ပိုမိုတောက်ပသော 3D ပုံစံ */
+        .slot-icon { 
+            height: calc(72vh / 4 - 3px);
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            font-size: 40px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            transition: transform 0.1s;
+        }
+
+        /* (၃) အောက်ခြေ ကွန်ထရိုးပန်နယ် */
+        .bottom-action-panel { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            background: linear-gradient(to bottom, #151515, #000000); 
+            padding: 4px 30px;
+            height: 13vh;
+            border-top: 3px solid #d4af37;
+        }
+        
+        .bet-tool-set { display: flex; align-items: center; }
+        .bet-action-button { 
+            background: linear-gradient(to bottom, #fff263, #ff8c00); 
+            color: #000; 
+            border: 2px solid #fff; 
+            width: 36px; 
+            height: 36px; 
+            font-weight: bold; 
+            font-size: 22px; 
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.5);
+        }
+        .bet-num-box {
+            background: #000;
+            border: 2px solid #d4af37;
+            color: #fff;
+            padding: 5px 20px;
+            margin: 0 10px;
+            font-size: 18px;
+            border-radius: 6px;
+            min-width: 80px;
+            text-align: center;
+            font-weight: bold;
+            font-family: monospace;
+        }
+        
+        .center-msg-board {
+            color: #ffcc00;
+            font-size: 13px;
+            text-align: center;
+            background: rgba(0,0,0,0.6);
+            border: 2px solid #332200;
+            padding: 4px 20px;
+            border-radius: 6px;
+            flex-grow: 1;
+            margin: 0 60px;
+            height: 85%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .center-msg-board span { color: #00ff66; font-size: 16px; font-weight: bold; text-shadow: 0 0 8px rgba(0,255,102,0.5); }
+        
+        /* ကာစီနိုစတိုင် လှည့်ပါ SPIN ခလုတ် */
+        .spin-big-button { 
+            background: linear-gradient(to bottom, #00ff66, #006622); 
+            color: white; 
+            border: 2px solid #fff; 
+            padding: 0 45px; 
+            font-size: 18px; 
+            font-weight: bold; 
+            border-radius: 30px; 
+            cursor: pointer; 
+            box-shadow: 0 0 15px rgba(0,255,102,0.4);
+            text-shadow: 2px 2px 4px #000;
+            height: 85%;
+        }
+        .spin-big-button:active { transform: scale(0.95); }
+        .spin-big-button:disabled { background: linear-gradient(to bottom, #444, #222); border-color: #555; box-shadow: none; cursor: not-allowed; }
+    </style>
+</head>
+<body>
+
+<div class="game-wrapper">
+    <div class="header-status-bar">
+        <div class="status-slot">
+            <div class="status-title">CREDIT</div>
+            <div id="credit-val" class="status-num">$1,000.00</div>
+        </div>
+        <div class="status-slot">
+            <div class="status-title">BET</div>
+            <div id="bet-val" class="status-num">$80.00</div>
+        </div>
+        <div class="status-slot">
+            <div class="status-title">WIN</div>
+            <div id="win-val" class="status-num">$0.00</div>
+        </div>
+    </div>
+
+    <div class="middle-game-board">
+        <div class="ways-signboard">1024<br>WAYS</div>
+        <div class="slot-display-grid">
+            <div class="reel-column-box"><div id="r1" class="reel-moving-strip"></div></div>
+            <div class="reel-column-box"><div id="r2" class="reel-moving-strip"></div></div>
+            <div class="reel-column-box"><div id="r3" class="reel-moving-strip"></div></div>
+            <div class="reel-column-box"><div id="r4" class="reel-moving-strip"></div></div>
+            <div class="reel-column-box"><div id="r5" class="reel-moving-strip"></div></div>
+        </div>
+    </div>
+
+    <div class="bottom-action-panel">
+        <div class="bet-tool-set">
+            <button class="bet-action-button" onclick="moveBet(-10)">-</button>
+            <div class="bet-num-box" id="bet-text-box">80</div>
+            <button class="bet-action-button" onclick="moveBet(10)">+</button>
+        </div>
+        <div class="center-msg-board">
+            ရလဒ်ပြသခြင်း
+            <span id="win-status-text">ကံစမ်းလိုက်ပါ!</span>
+        </div>
+        <button class="spin-big-button" id="spin-main-btn" onclick="spinAction()">လှည့်ပါ</button>
+    </div>
+</div>
+
+<script>
+    // Buffalo Game Premium Symbols (ကျွဲရွှေရောင်၊ ခြင်္သေ့၊ လင်းယုန်၊ အမွေအနှစ်ဒင်္ဂါး၊ စသည်)
+    const gameIcons = ['🦬', '🦁', '🦅', '🐆', '🪙', '👑', 'A', 'K', 'Q', 'J'];
+    let walletCredit = 1000;
+    let currentBetVal = 80;
+    let isGameRunning = false;
+
+    function coinFormatter(num) {
+        return '$' + num.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+    }
+
+    function setupSlotGrid() {
+        document.getElementById('credit-val').innerText = coinFormatter(walletCredit);
+        document.getElementById('bet-val').innerText = coinFormatter(currentBetVal);
+        document.getElementById('bet-text-box').innerText = currentBetVal;
+        
+        for (let i = 1; i <= 5; i++) {
+            const reelObj = document.getElementById(`r${i}`);
+            reelObj.innerHTML = '';
+            for (let j = 0; j < 4; j++) {
+                let randomIcon = gameIcons[Math.floor(Math.random() * gameIcons.length)];
+                reelObj.innerHTML += `<div class="slot-icon">${randomIcon}</div>`;
+            }
+        }
+    }
+
+    function moveBet(step) {
+        if (isGameRunning) return;
+        if (currentBetVal + step >= 10 && currentBetVal + step <= 500) {
+            currentBetVal += step;
+            document.getElementById('bet-val').innerText = coinFormatter(currentBetVal);
+            document.getElementById('bet-text-box').innerText = currentBetVal;
+        }
+    }
+
+    function spinAction() {
+        if (isGameRunning) return;
+        
+        // Frontend မှာတင် Credit မလောက်ရင် တားမြစ်ခြင်း (ဒါပေမယ့် နောက်ပိုင်း Backend နဲ့ တိုက်စစ်ရပါမယ်)
+        if (walletCredit < currentBetVal) {
+            document.getElementById('win-status-text').innerText = "ငွေပမာဏ မလုံလောက်တော့ပါ!";
+            return;
+        }
+
+        isGameRunning = true;
+        walletCredit -= currentBetVal;
+        document.getElementById('credit-val').innerText = coinFormatter(walletCredit);
+        document.getElementById('win-val').innerText = coinFormatter(0);
+        document.getElementById('win-status-text').innerText = "လည်ပတ်နေသည်...";
+        document.getElementById('spin-main-btn').disabled = true;
+
+        for (let i = 1; i <= 5; i++) {
+            setTimeout(() => { executeDropSpin(i); }, (i - 1) * 120);
+        }
+    }
+
+    function executeDropSpin(reelId) {
+        const reelObj = document.getElementById(`r${reelId}`);
+        let ticks = 0;
+        let totalTicks = 20 + (reelId * 5); 
+
+        let spinTimer = setInterval(() => {
+            let nextIcon = gameIcons[Math.floor(Math.random() * gameIcons.length)];
+            reelObj.insertAdjacentHTML('afterbegin', `<div class="slot-icon">${nextIcon}</div>`);
+            
+            if (reelObj.children.length > 4) {
+                reelObj.removeChild(reelObj.lastChild);
+            }
+            
+            ticks++;
+            if (ticks >= totalTicks) {
+                clearInterval(spinTimer);
+                if (reelId === 5) {
+                    processPayout();
+                }
+            }
+        }, 40);
+    }
+
+    function processPayout() {
+        isGameRunning = false;
+        document.getElementById('spin-main-btn').disabled = false;
+
+        // နိုင်ခြေစနစ် (ဒါက အခုလောလောဆယ် Server မရှိခင် စမ်းသပ်ဖို့ သက်သက်ပါ)
+        if (Math.random() > 0.55) {
+            let winRates = [1.5, 2, 3, 5, 12];
+            let totalWon = currentBetVal * winRates[Math.floor(Math.random() * winRates.length)];
+            walletCredit += totalWon;
+            document.getElementById('credit-val').innerText = coinFormatter(walletCredit);
+            document.getElementById('win-val').innerText = coinFormatter(totalWon);
+            document.getElementById('win-status-text').innerHTML = `<span>+$${totalWon.toFixed(2)} အနိုင်ရရှိသည်!</span>`;
+        } else {
+            document.getElementById('win-status-text').innerText = "ထပ်မံကြိုးစားပါ";
+        }
+    }
+
+    setupSlotGrid();
+</script>
+</body>
+</html>
